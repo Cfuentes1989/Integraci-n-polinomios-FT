@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa PoliMaster 🏆 Integración de Polinomios</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --cancha:     #1b4332;
+  --cancha-cl:  #2d6a4f;
+  --dorado:     #ffd23f;
+  --dorado-int: #ffb700;
+  --plata:      #d6d9dc;
+  --bronce:     #cd8b46;
+  --azul:       #3a86ff;
+  --rojo:       #e63946;
+  --crema:      #fff8e7;
+  --tinta:      #14281d;
+  --shadow:     4px 4px 0 var(--tinta);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--cancha);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 40px, transparent 40px, transparent 80px);
+  color: var(--crema);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 16px 50px;
+}
+
+/* ══ INICIO ══ */
+#pantalla-inicio { text-align: center; }
+
+.copa-header {
+  border: 5px solid var(--dorado);
+  border-radius: 22px;
+  background: var(--cancha-cl);
+  box-shadow: var(--shadow);
+  padding: 28px 18px 22px;
+  margin-bottom: 26px;
+  position: relative;
+  overflow: hidden;
+}
+
+.copa-header::before {
+  content: '🏆⚽🏅⚽🏆';
+  position: absolute;
+  top: 6px; left: 0; right: 0;
+  font-size: 1.2rem;
+  opacity: 0.4;
+  letter-spacing: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.titulo-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  color: var(--dorado);
+  text-shadow: 3px 3px 0 var(--tinta);
+  line-height: 1.1;
+  margin-top: 18px;
+  letter-spacing: 1px;
+}
+
+.subtitulo-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: clamp(1rem, 3.6vw, 1.5rem);
+  color: var(--crema);
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+.mascota-fila-copa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.mascota-atleta {
+  font-size: 85px;
+  filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.4));
+  animation: celebra 1.8s ease-in-out infinite;
+}
+
+@keyframes celebra {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(4deg) translateY(-14px); }
+}
+
+.globo-atleta {
+  position: relative;
+  background: var(--crema);
+  color: var(--tinta);
+  border: 4px solid var(--tinta);
+  border-radius: 20px;
+  padding: 14px 18px;
+  max-width: 230px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.globo-atleta::before {
+  content: '';
+  position: absolute;
+  left: -18px; top: 50%;
+  transform: translateY(-50%);
+  border: 9px solid transparent;
+  border-right-color: var(--tinta);
+}
+.globo-atleta::after {
+  content: '';
+  position: absolute;
+  left: -11px; top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-right-color: var(--crema);
+}
+
+.info-grid-copa {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.info-celda-copa {
+  border: 3px solid var(--dorado);
+  border-radius: 16px;
+  background: var(--cancha-cl);
+  padding: 14px 8px;
+}
+
+.icc-icono { font-size: 1.8rem; }
+.icc-numero {
+  font-family: 'Lilita One', cursive;
+  font-size: 2.1rem;
+  color: var(--dorado);
+  line-height: 1;
+  margin: 4px 0;
+}
+.icc-etiq { font-size: 0.8rem; font-weight: 700; opacity: 0.9; }
+
+.rondas-temas {
+  border: 3px solid var(--dorado);
+  border-radius: 18px;
+  background: var(--cancha-cl);
+  padding: 18px 20px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.rondas-temas h3 {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.3rem;
+  color: var(--dorado);
+  margin-bottom: 14px;
+  border-bottom: 3px dashed var(--crema);
+  padding-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.ronda-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ronda-tag {
+  font-family: 'Lilita One', cursive;
+  font-size: 0.74rem;
+  padding: 3px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 2px solid;
+}
+
+.btn-competir {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--tinta);
+  background: var(--dorado);
+  border: 5px solid var(--crema);
+  border-radius: 50px;
+  padding: 16px 44px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn-competir:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--tinta); }
+.btn-competir:active { transform: translate(3px,3px);   box-shadow: 1px 1px 0 var(--tinta); }
+
+/* ══ QUIZ ══ */
+#pantalla-quiz { display: none; }
+
+.topbar-copa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.barra-wrap-copa { flex: 1; min-width: 170px; }
+
+.barra-label-copa { font-weight: 700; font-size: 0.85rem; opacity: 0.85; margin-bottom: 5px; }
+
+.barra-outer-copa {
+  height: 18px;
+  border: 3px solid var(--dorado);
+  border-radius: 20px;
+  background: var(--cancha-cl);
+  overflow: hidden;
+}
+
+.barra-inner-copa {
+  height: 100%;
+  background: repeating-linear-gradient(45deg, var(--dorado-int) 0px, var(--dorado-int) 8px, var(--dorado) 8px, var(--dorado) 16px);
+  border-radius: 20px;
+  transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.score-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.5rem;
+  background: var(--dorado);
+  border: 3px solid var(--crema);
+  border-radius: 14px;
+  padding: 4px 16px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+  color: var(--tinta);
+}
+
+.mascota-mini-copa { font-size: 2.3rem; animation: celebra 1.4s ease-in-out infinite; }
+
+.ficha-pregunta-copa {
+  border: 4px solid var(--dorado);
+  border-radius: 18px;
+  background: var(--cancha-cl);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.ficha-cabecera-copa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--dorado);
+}
+
+.tema-badge-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 2px solid;
+}
+
+.num-badge-copa { font-weight: 700; font-size: 0.82rem; opacity: 0.6; }
+
+.ficha-cuerpo-copa { padding: 18px 18px 16px; }
+
+.texto-pregunta-copa {
+  font-weight: 700;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--crema);
+}
+
+.expr-copa {
+  display: block;
+  margin: 14px 0 4px;
+  font-family: 'Lilita One', cursive;
+  font-size: clamp(0.95rem, 2.7vw, 1.25rem);
+  background: var(--crema);
+  color: var(--tinta);
+  border: 3px dashed var(--dorado);
+  border-radius: 10px;
+  padding: 14px 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  letter-spacing: 0.5px;
+}
+
+/* Opciones */
+.opciones-copa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 480px) { .opciones-copa { grid-template-columns: 1fr; } }
+
+.opcion-copa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid var(--crema);
+  border-radius: 16px;
+  padding: 14px 14px;
+  background: var(--tinta);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-align: left;
+  line-height: 1.4;
+  color: var(--crema);
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+  transition: all 0.15s;
+}
+
+.opcion-copa:not(:disabled):hover {
+  background: #1f3a2a;
+  transform: translate(-2px,-2px);
+  box-shadow: 5px 5px 0 rgba(0,0,0,0.3);
+}
+.opcion-copa:not(:disabled):active { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(0,0,0,0.3); }
+
+.letra-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.2rem;
+  width: 34px; height: 34px;
+  border: 3px solid var(--dorado);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: var(--cancha-cl);
+  color: var(--dorado);
+}
+
+.opcion-copa.correcta {
+  background: rgba(58,134,255,0.25);
+  border-color: var(--azul);
+  box-shadow: 3px 3px 0 var(--azul);
+}
+.opcion-copa.correcta .letra-copa { background: var(--azul); border-color: var(--azul); color: white; }
+
+.opcion-copa.incorrecta {
+  background: rgba(230,57,70,0.25);
+  border-color: var(--rojo);
+  box-shadow: 3px 3px 0 var(--rojo);
+  animation: tiembla-copa 0.4s ease;
+}
+.opcion-copa.incorrecta .letra-copa { background: var(--rojo); border-color: var(--rojo); color: white; }
+
+@keyframes tiembla-copa {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Feedback */
+.feedback-copa {
+  display: none;
+  border: 4px solid var(--azul);
+  border-radius: 18px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: aparece-copa 0.3s ease-out;
+}
+.feedback-copa.fb-mal { border-color: var(--rojo); }
+
+@keyframes aparece-copa {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.feedback-copa.visible { display: block; }
+
+.fb-cab-copa {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(58,134,255,0.2);
+}
+.fb-mal .fb-cab-copa { background: rgba(230,57,70,0.2); }
+
+.fb-tit-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.1rem;
+  color: var(--dorado);
+}
+
+.fb-cuerpo-copa {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  background: var(--crema);
+  color: var(--tinta);
+}
+
+.btn-siguiente-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.25rem;
+  color: var(--tinta);
+  background: var(--dorado);
+  border: 4px solid var(--crema);
+  border-radius: 50px;
+  padding: 13px 36px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, box-shadow 0.12s;
+  display: none;
+  width: 100%;
+  margin-top: 4px;
+}
+.btn-siguiente-copa:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--tinta); }
+.btn-siguiente-copa:active { transform: translate(2px,2px);   box-shadow: 1px 1px 0 var(--tinta); }
+
+.punto-fly-copa {
+  position: fixed;
+  font-family: 'Lilita One', cursive;
+  font-size: 1.5rem;
+  color: var(--dorado);
+  text-shadow: 2px 2px 0 var(--tinta);
+  pointer-events: none;
+  z-index: 9999;
+  animation: vuela-copa 1.1s ease-out forwards;
+}
+@keyframes vuela-copa {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-85px) scale(1.4); opacity: 0; }
+}
+
+/* ══ RESULTADO ══ */
+#pantalla-resultado { display: none; text-align: center; }
+
+.podio-box {
+  border: 5px solid var(--dorado);
+  border-radius: 22px;
+  background: var(--cancha-cl);
+  box-shadow: var(--shadow);
+  padding: 28px 18px 22px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.res-mascota-copa { font-size: 80px; display: block; animation: celebra 1.6s ease-in-out infinite; }
+
+.res-titulo-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: clamp(1.9rem, 7vw, 3.1rem);
+  color: var(--dorado);
+  text-shadow: 3px 3px 0 var(--tinta);
+  margin: 12px 0 8px;
+  line-height: 1.15;
+}
+
+.res-puntos-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  color: var(--crema);
+  text-shadow: 3px 3px 0 var(--tinta);
+  line-height: 1;
+}
+
+.res-puntos-label-copa { font-weight: 700; font-size: 0.95rem; opacity: 0.85; margin-bottom: 10px; }
+
+.medallero { font-size: 2.2rem; letter-spacing: 6px; margin: 8px 0; }
+
+.res-msg-copa {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.stats-copa {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 22px 0 28px;
+}
+
+.stat-copa-celda {
+  border: 3px solid var(--dorado);
+  border-radius: 16px;
+  background: var(--cancha-cl);
+  padding: 14px 8px;
+}
+
+.spc-num { font-family: 'Lilita One', cursive; font-size: 2.2rem; line-height: 1; }
+.spc-lbl { font-weight: 700; font-size: 0.78rem; opacity: 0.85; margin-top: 4px; }
+
+.btn-reintentar-copa {
+  font-family: 'Lilita One', cursive;
+  font-size: 1.4rem;
+  color: var(--tinta);
+  background: var(--dorado);
+  border: 5px solid var(--crema);
+  border-radius: 50px;
+  padding: 16px 42px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn-reintentar-copa:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--tinta); }
+.btn-reintentar-copa:active { transform: translate(3px,3px);   box-shadow: 1px 1px 0 var(--tinta); }
+
+.confetti-copa {
+  position: fixed;
+  width: 12px; height: 12px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: cae-copa linear forwards;
+}
+@keyframes cae-copa {
+  from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  to   { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ═══ INICIO ═══ -->
+<div id="pantalla-inicio">
+  <div class="copa-header">
+    <div class="titulo-copa">Copa PoliMaster</div>
+    <div class="subtitulo-copa">¡El Gran Torneo Final de Polinomios! 🏆</div>
+  </div>
+
+  <div class="mascota-fila-copa">
+    <span class="mascota-atleta">🏃</span>
+    <div class="globo-atleta">
+      ¡Es la FINAL! Suma, resta, multiplicación, división y geometría: <strong style="color:var(--rojo)">todo se integra aquí</strong>. ¿Listo para ser el campeón? 🥇
+    </div>
+  </div>
+
+  <div class="info-grid-copa">
+    <div class="info-celda-copa"><div class="icc-icono">❓</div><div class="icc-numero">20</div><div class="icc-etiq">Preguntas</div></div>
+    <div class="info-celda-copa"><div class="icc-icono">⭐</div><div class="icc-numero">10</div><div class="icc-etiq">Pts por acierto</div></div>
+    <div class="info-celda-copa"><div class="icc-icono">🏅</div><div class="icc-numero">4</div><div class="icc-etiq">Rondas</div></div>
+  </div>
+
+  <div class="rondas-temas">
+    <h3>🏟️ RONDAS DEL TORNEO</h3>
+    <div class="ronda-item">
+      <span class="ronda-tag" style="background:#ffd23f22; border-color:var(--dorado); color:var(--dorado);">RONDA 1</span>
+      Integración de operaciones: suma, resta, multiplicación y división
+    </div>
+    <div class="ronda-item">
+      <span class="ronda-tag" style="background:#3a86ff22; border-color:var(--azul); color:var(--azul);">RONDA 2</span>
+      Simplificación de expresiones polinómicas complejas
+    </div>
+    <div class="ronda-item">
+      <span class="ronda-tag" style="background:#e6394622; border-color:var(--rojo); color:var(--rojo);">RONDA 3</span>
+      Aplicaciones geométricas y económicas
+    </div>
+    <div class="ronda-item">
+      <span class="ronda-tag" style="background:#cd8b4622; border-color:var(--bronce); color:var(--bronce);">RONDA 4</span>
+      Repaso general y ejercicios integradores
+    </div>
+  </div>
+
+  <button class="btn-competir" onclick="iniciarQuiz()">¡ENTRAR A LA CANCHA! ⚽</button>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="pantalla-quiz">
+  <div class="topbar-copa">
+    <div class="barra-wrap-copa">
+      <div class="barra-label-copa" id="txt-prog-copa">Pregunta 1 de 20</div>
+      <div class="barra-outer-copa"><div class="barra-inner-copa" id="barra-copa" style="width:5%"></div></div>
+    </div>
+    <div class="score-copa">⭐ <span id="pts-display-copa">0</span></div>
+    <div class="mascota-mini-copa" id="mascota-mini-copa">🏃</div>
+  </div>
+
+  <div class="ficha-pregunta-copa">
+    <div class="ficha-cabecera-copa">
+      <span class="tema-badge-copa" id="tema-badge-copa">Ronda</span>
+      <span class="num-badge-copa" id="num-badge-copa">#1/20</span>
+    </div>
+    <div class="ficha-cuerpo-copa">
+      <div class="texto-pregunta-copa" id="texto-pregunta-copa">Cargando...</div>
+      <span class="expr-copa" id="expr-copa" style="display:none"></span>
+    </div>
+  </div>
+
+  <div class="opciones-copa" id="opciones-copa"></div>
+
+  <div class="feedback-copa" id="feedback-copa">
+    <div class="fb-cab-copa" id="fb-cab-copa">
+      <span id="fb-icon-copa" style="font-size:1.3rem;"></span>
+      <span class="fb-tit-copa" id="fb-tit-copa"></span>
+    </div>
+    <div class="fb-cuerpo-copa" id="fb-cuerpo-copa"></div>
+  </div>
+
+  <button class="btn-siguiente-copa" id="btn-sig-copa" onclick="siguientePregunta()">SIGUIENTE ➡️</button>
+</div>
+
+<!-- ═══ RESULTADO ═══ -->
+<div id="pantalla-resultado">
+  <div class="podio-box">
+    <span class="res-mascota-copa" id="res-mascota-copa">🏆</span>
+    <div class="res-titulo-copa" id="res-titulo-copa">¡CAMPEÓN<br>ABSOLUTO!</div>
+    <div class="res-puntos-copa" id="res-puntos-copa">0</div>
+    <div class="res-puntos-label-copa">puntos totales</div>
+    <div class="medallero" id="res-medallero">⭐⭐⭐</div>
+    <p class="res-msg-copa" id="res-msg-copa">Mensaje</p>
+  </div>
+
+  <div class="stats-copa">
+    <div class="stat-copa-celda"><div class="spc-num" style="color:var(--azul)" id="spc-ok">0</div><div class="spc-lbl">✅ Correctas</div></div>
+    <div class="stat-copa-celda"><div class="spc-num" style="color:var(--rojo)" id="spc-mal">0</div><div class="spc-lbl">❌ Incorrectas</div></div>
+    <div class="stat-copa-celda"><div class="spc-num" style="color:var(--dorado)" id="spc-pct">0%</div><div class="spc-lbl">📊 Precisión</div></div>
+  </div>
+
+  <button class="btn-reintentar-copa" onclick="reiniciar()">🔄 ¡REVANCHA!</button>
+</div>
+
+</div><!-- /container -->
+
+<script>
+const LETRAS = ['A','B','C','D'];
+
+const RONDAS = {
+  R1: { label:'🔄 RONDA 1', bg:'rgba(255,210,63,0.2)', border:'#ffd23f', color:'#ffd23f' },
+  R2: { label:'🧩 RONDA 2', bg:'rgba(58,134,255,0.2)', border:'#3a86ff', color:'#3a86ff' },
+  R3: { label:'💰 RONDA 3', bg:'rgba(230,57,70,0.2)', border:'#e63946', color:'#e63946' },
+  R4: { label:'🎯 RONDA 4', bg:'rgba(205,139,70,0.2)', border:'#cd8b46', color:'#cd8b46' },
+};
+
+const PREGUNTAS = [
+  // ── RONDA 1: Integración de todas las operaciones ──
+  { r:'R1', q:'Resuelve combinando varias operaciones:', expr:'2x(x+3) − (x²−4x+1) + 5',
+    ops:['x² + 10x + 4','x² + 2x + 4','3x² + 2x + 4','x² + 10x − 4'], ok:0,
+    exp:'Primero: 2x(x+3)=2x²+6x. Distribuimos el signo menos: −(x²−4x+1)=−x²+4x−1. Sumamos todo: (2x²−x²)+(6x+4x)+(−1+5) = x² + 10x + 4 ✅' },
+
+  { r:'R1', q:'Resuelve la expresión integradora:', expr:'(x+2)² − (x²+4x+4) ÷ 1',
+    ops:['0','2x² + 8x + 8','4x + 8','x² + 4x'], ok:0,
+    exp:'(x+2)² = x²+4x+4. Dividir entre 1 no cambia nada: (x²+4x+4)÷1 = x²+4x+4. Restamos: (x²+4x+4)−(x²+4x+4) = 0 ✅. ¡Es el mismo polinomio dos veces, por eso se cancela todo!' },
+
+  { r:'R1', q:'Combina las operaciones en orden correcto:', expr:'(6x³ − 9x²) ÷ 3x + (x+1)(x−2)',
+    ops:['3x² − 4x − 2','2x² − 3x − 2','3x² + x − 2','x² − x − 2'], ok:0,
+    exp:'Primero la división: (6x³−9x²)÷3x = 2x²−3x. Luego el producto FOIL: (x+1)(x−2)=x²−x−2. Sumamos: (2x²+x²)+(−3x−x)+(−2) = 3x² − 4x − 2 ✅' },
+
+  { r:'R1', q:'Realiza la operación combinada:', expr:'5x − [3(x−1) − 2x]',
+    ops:['4x + 3','4x − 3','6x − 3','2x + 3'], ok:0,
+    exp:'Dentro del corchete: 3(x−1)−2x = 3x−3−2x = x−3. Aplicamos el signo menos: 5x − (x−3) = 5x−x+3 = 4x + 3 ✅' },
+
+  { r:'R1', q:'Integra suma, resta y multiplicación:', expr:'3(x−2)(x+2) + 4x²',
+    ops:['7x² − 12','3x² + 4x² − 12','7x² + 12','3x² − 12 + 4x²'], ok:0,
+    exp:'(x−2)(x+2)=x²−4 (diferencia de cuadrados). Multiplicamos por 3: 3x²−12. Sumamos 4x²: (3x²+4x²)−12 = 7x² − 12 ✅' },
+
+  // ── RONDA 2: Simplificación de expresiones complejas ──
+  { r:'R2', q:'Simplifica completamente:', expr:'(2x² + 5x − 3) − (x² − 2x + 1) + (x − 4)',
+    ops:['x² + 8x − 8','x² + 4x − 8','3x² + 8x − 8','x² + 8x + 8'], ok:0,
+    exp:'Distribuimos el signo: −(x²−2x+1)=−x²+2x−1. Sumamos todo: (2x²−x²)+(5x+2x+x)+(−3−1−4) = x² + 8x − 8 ✅' },
+
+  { r:'R2', q:'Simplifica la expresión polinómica compleja:', expr:'[(x+1)² − (x−1)²] ÷ 2',
+    ops:['2x','x²','4x','x'], ok:0,
+    exp:'(x+1)²=x²+2x+1. (x−1)²=x²−2x+1. Restamos: (x²+2x+1)−(x²−2x+1) = 4x. Dividimos entre 2: 4x÷2 = 2x ✅. ¡Identidad útil: (a+b)²−(a−b)²=4ab!' },
+
+  { r:'R2', q:'Simplifica:', expr:'3x²(x−1) − x(3x²−3x+2)', fig:null,
+    ops:['−2x','2x','−2x²','6x² − 6x'], ok:0,
+    exp:'3x²(x−1)=3x³−3x². x(3x²−3x+2)=3x³−3x²+2x. Restamos: (3x³−3x²)−(3x³−3x²+2x) = −2x ✅. ¡Los términos cúbicos y cuadráticos se cancelan, dejando solo −2x!' },
+
+  { r:'R2', q:'Reduce la expresión a su forma más simple:', expr:'(x+3)(x−3) − (x² − 9)', fig:null,
+    ops:['0','2x² − 18','18','−2x² + 18'], ok:0,
+    exp:'(x+3)(x−3) = x²−9 (diferencia de cuadrados). Restamos: (x²−9)−(x²−9) = 0 ✅. ¡Cuando dos expresions equivalentes se restan, el resultado siempre es cero!' },
+
+  { r:'R2', q:'Simplifica esta expresión con múltiples operaciones:', expr:'(4x⁴ − 8x³) ÷ 4x² + 2x(x−1)',
+    ops:['3x² − 4x','x² − 2x + 2x² − 2x','5x² − 4x','x² − 2x'], ok:0,
+    exp:'División: (4x⁴−8x³)÷4x² = x²−2x. Producto: 2x(x−1)=2x²−2x. Sumamos: (x²+2x²)+(−2x−2x) = 3x² − 4x ✅' },
+
+  // ── RONDA 3: Aplicaciones geométricas y económicas ──
+  { r:'R3', q:'El área de un jardín rectangular es A(x) = x² + 7x + 10, con base (x+5). ¿Cuál es la altura?', expr:'Área = base × altura  →  altura = (x²+7x+10) ÷ (x+5)',
+    ops:['x + 2','x + 5','x + 10','x + 7'], ok:0,
+    exp:'Factorizamos: x²+7x+10 = (x+5)(x+2). Al dividir entre (x+5), obtenemos directamente x+2 ✅. ¡La división de polinomios resuelve problemas geométricos de dimensiones desconocidas!' },
+
+  { r:'R3', q:'Una empresa tiene ingresos I(x) = 5x² + 3x y costos C(x) = 2x² − x + 4 (en miles, x = unidades en cientos). ¿Cuál es la GANANCIA G(x) = I(x) − C(x)?', expr:'G(x) = I(x) − C(x) = ?',
+    ops:['3x² + 4x − 4','3x² + 2x + 4','7x² + 2x − 4','3x² + 4x + 4'], ok:0,
+    exp:'G(x) = (5x²+3x) − (2x²−x+4) = 5x²+3x−2x²+x−4 = (5x²−2x²)+(3x+x)+(−4) = 3x² + 4x − 4 ✅. ¡La resta de polinomios modela directamente la ganancia neta!' },
+
+  { r:'R3', q:'El volumen de una caja rectangular es V(x) = (x+2)(x+3)(x), donde x es el espesor en cm. Expande la expresión:', expr:'V(x) = x(x+2)(x+3) = ?',
+    ops:['x³ + 5x² + 6x','x³ + 6x² + 5x','x³ + 5x² − 6x','x³ + 6x'], ok:0,
+    exp:'Primero (x+2)(x+3)=x²+5x+6. Multiplicamos por x: x(x²+5x+6) = x³+5x²+6x ✅. ¡Multiplicar tres factores nos da el volumen total en función del espesor!' },
+
+  { r:'R3', q:'El costo total de producir x artículos es C(x) = 2x² + 50x + 200. Si se producen 10 artículos, ¿cuál es el costo?', expr:'C(10) = 2(10)² + 50(10) + 200 = ?',
+    ops:['900','700','500','1000'], ok:0,
+    exp:'C(10) = 2(100) + 500 + 200 = 200+500+200 = 900 ✅. ¡Evaluar el polinomio en un valor específico nos da el costo real en ese punto de producción!' },
+
+  { r:'R3', q:'El área de un terreno triangular es A = (1/2)(2x+4)(x+1). ¿Cuál es la expresión simplificada del área?', expr:'A = (1/2)(2x+4)(x+1) = ?',
+    ops:['x² + 3x + 2','2x² + 6x + 4','x² + 5x + 4','x² + 3x + 4'], ok:0,
+    exp:'(2x+4)(x+1) = 2x²+2x+4x+4 = 2x²+6x+4. Multiplicamos por 1/2: x² + 3x + 2 ✅. ¡Factorizamos el 2 antes de multiplicar para simplificar el cálculo!' },
+
+  // ── RONDA 4: Repaso general y ejercicios integradores ──
+  { r:'R4', q:'Resuelve este ejercicio integrador completo:', expr:'[(x+4)(x−4) + 2x²] ÷ (3x² − 16)',
+    ops:['1','3','x²','1/3'], ok:0,
+    exp:'(x+4)(x−4)=x²−16. Sumamos 2x²: x²−16+2x² = 3x²−16. Dividimos: (3x²−16)÷(3x²−16) = 1 ✅. ¡El numerador y denominador resultan ser idénticos!' },
+
+  { r:'R4', q:'Repaso de jerarquía: resuelve correctamente:', expr:'4 + 3(x−1)² − x',
+    ops:['3x² − 7x + 7','3x² − 5x + 1','3x² + 7x + 7','3x² − 7x + 4'], ok:0,
+    exp:'(x−1)²=x²−2x+1. Multiplicamos por 3: 3x²−6x+3. Sumamos y restamos el resto: 4+(3x²−6x+3)−x = 3x²+(−6x−x)+(4+3) = 3x² − 7x + 7 ✅' },
+
+  { r:'R4', q:'Verifica este resultado usando un valor de prueba: ¿(x+1)³ = x³+3x²+3x+1 es correcto para x=2?', expr:'(2+1)³  vs  2³+3(2)²+3(2)+1',
+    ops:['Sí: ambos lados dan 27','No: el lado izquierdo da 27 y el derecho 30','No: el lado izquierdo da 9','Sí, pero solo para x=2'], ok:0,
+    exp:'Izquierdo: (3)³=27. Derecho: 8+12+6+1=27. ¡Ambos coinciden! La fórmula del CUBO de un binomio (x+1)³=x³+3x²+3x+1 queda verificada con este valor de prueba.' },
+
+  { r:'R4', q:'Ejercicio integrador final: simplifica usando TODAS las operaciones aprendidas:', expr:'[(2x²−8) ÷ 2 + (x+1)(x−1)] − x²',
+    ops:['x² − 5','2x² − 5','x² − 4','x² + 5'], ok:0,
+    exp:'División: (2x²−8)÷2 = x²−4. Producto FOIL: (x+1)(x−1)=x²−1. Sumamos: (x²−4)+(x²−1)=2x²−5. Restamos x²: (2x²−x²)−5 = x² − 5 ✅. ¡Un ejercicio que integra división, producto notable y resta en un solo problema!' },
+];
+
+let mezcladas=[], actual=0, puntos=0, okCount=0, respondio=false;
+const OK_EMOTES =['😎','🤩','🏆','🥇','⚡','🎯'];
+const MAL_EMOTES=['😬','😅','🤕','😤','🙈','💦'];
+
+function mezclar(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function iniciarQuiz(){
+  mezcladas=mezclar(PREGUNTAS);
+  actual=0;puntos=0;okCount=0;respondio=false;
+  document.getElementById('pts-display-copa').textContent='0';
+  document.getElementById('pantalla-inicio').style.display='none';
+  document.getElementById('pantalla-resultado').style.display='none';
+  document.getElementById('pantalla-quiz').style.display='block';
+  mostrarPregunta();
+}
+
+function mostrarPregunta(){
+  respondio=false;
+  const p=mezcladas[actual];
+  const ronda=RONDAS[p.r];
+  const total=mezcladas.length;
+
+  document.getElementById('txt-prog-copa').textContent=`Pregunta ${actual+1} de ${total}`;
+  document.getElementById('barra-copa').style.width=`${((actual)/total)*100+5}%`;
+  document.getElementById('mascota-mini-copa').textContent='🏃';
+
+  const tb=document.getElementById('tema-badge-copa');
+  tb.textContent=ronda.label;
+  tb.style.background=ronda.bg;
+  tb.style.borderColor=ronda.border;
+  tb.style.color=ronda.color;
+
+  document.getElementById('num-badge-copa').textContent=`#${actual+1}/${total}`;
+  document.getElementById('texto-pregunta-copa').textContent=p.q;
+
+  const exprEl=document.getElementById('expr-copa');
+  if(p.expr){exprEl.textContent=p.expr;exprEl.style.display='block';}
+  else{exprEl.style.display='none';}
+
+  const fb=document.getElementById('feedback-copa');
+  fb.className='feedback-copa';
+  document.getElementById('btn-sig-copa').style.display='none';
+
+  const wrap=document.getElementById('opciones-copa');
+  wrap.innerHTML='';
+  const idxs=mezclar([0,1,2,3]);
+  const nuevaOk=idxs.indexOf(p.ok);
+  idxs.forEach((orig,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opcion-copa';
+    btn.dataset.esOk=(i===nuevaOk)?'1':'0';
+    btn.innerHTML=`<span class="letra-copa">${LETRAS[i]}</span>${p.ops[orig]}`;
+    btn.onclick=()=>elegir(btn,p);
+    wrap.appendChild(btn);
+  });
+}
+
+function elegir(btn,p){
+  if(respondio)return;
+  respondio=true;
+  document.querySelectorAll('.opcion-copa').forEach(b=>b.disabled=true);
+  const ok=btn.dataset.esOk==='1';
+  if(ok){
+    btn.classList.add('correcta');
+    puntos+=10; okCount++;
+    document.getElementById('pts-display-copa').textContent=puntos;
+    document.getElementById('mascota-mini-copa').textContent=OK_EMOTES[Math.floor(Math.random()*OK_EMOTES.length)];
+    mostrarPuntosAnim(btn);
+    mostrarFeedback(true,p);
+  } else {
+    btn.classList.add('incorrecta');
+    document.getElementById('mascota-mini-copa').textContent=MAL_EMOTES[Math.floor(Math.random()*MAL_EMOTES.length)];
+    document.querySelectorAll('.opcion-copa').forEach(b=>{if(b.dataset.esOk==='1')b.classList.add('correcta');});
+    mostrarFeedback(false,p);
+  }
+  const btnSig=document.getElementById('btn-sig-copa');
+  btnSig.style.display='block';
+  btnSig.textContent=(actual+1<mezcladas.length)?'SIGUIENTE ➡️':'¡VER PODIO FINAL! 🏆';
+}
+
+function mostrarPuntosAnim(btn){
+  const r=btn.getBoundingClientRect();
+  const el=document.createElement('div');
+  el.className='punto-fly-copa';
+  el.textContent='+10 ⭐';
+  el.style.left=(r.left+r.width/2-35)+'px';
+  el.style.top=(r.top+window.scrollY)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1200);
+}
+
+function mostrarFeedback(ok,p){
+  const fb=document.getElementById('feedback-copa');
+  const icon=document.getElementById('fb-icon-copa');
+  const titulo=document.getElementById('fb-tit-copa');
+  const cuerpo=document.getElementById('fb-cuerpo-copa');
+  if(ok){
+    fb.className='feedback-copa visible';
+    icon.textContent='✅';
+    titulo.textContent='¡GOL! CORRECTO 🥅';
+  } else {
+    fb.className='feedback-copa visible fb-mal';
+    icon.textContent='❌';
+    titulo.textContent='¡FALTA! Revisa esto 🟨';
+  }
+  cuerpo.innerHTML=`<strong>📚 Explicación:</strong><br>${p.exp}`;
+}
+
+function siguientePregunta(){
+  actual++;
+  if(actual<mezcladas.length) mostrarPregunta();
+  else mostrarResultado();
+}
+
+function mostrarResultado(){
+  document.getElementById('pantalla-quiz').style.display='none';
+  document.getElementById('pantalla-resultado').style.display='block';
+  const total=mezcladas.length;
+  const mal=total-okCount;
+  const pct=Math.round((okCount/total)*100);
+  document.getElementById('spc-ok').textContent=okCount;
+  document.getElementById('spc-mal').textContent=mal;
+  document.getElementById('spc-pct').textContent=pct+'%';
+
+  let mascota,titulo,msg,medallero;
+  if(pct>=90){mascota='🏆';titulo='¡CAMPEÓN<br>ABSOLUTO!';msg='¡Dominas TODAS las operaciones con polinomios! Suma, resta, multiplicación, división y aplicaciones: ¡eres el verdadero Campeón de la Copa PoliMaster! 🥇✨';medallero='🥇🥇🥇';confetti(100);}
+  else if(pct>=75){mascota='🥈';titulo='¡SUBCAMPEÓN<br>DESTACADO!';msg='¡Excelente desempeño en el torneo! Tienes un dominio sólido de la integración de operaciones. Repasa los detalles finos para llegar a la cima. 💪';medallero='🥈🥈🥈';confetti(50);}
+  else if(pct>=55){mascota='🥉';titulo='¡MEDALLA DE<br>BRONCE!';msg='¡Buen desempeño en el torneo! Practica más la simplificación de expresiones complejas y las aplicaciones. 📚';medallero='🥉🥉🥉';}
+  else if(pct>=35){mascota='⚽';titulo='¡SIGUE<br>ENTRENANDO!';msg='No te rindas, jugador. Repasa todas las operaciones con polinomios: suma, resta, multiplicación y división. ¡La práctica te llevará al podio! 🔥';medallero='⭐⭐';}
+  else{mascota='💪';titulo='¡VUELVE A<br>ENTRENAR!';msg='Este torneo necesita más preparación. Repasa todos los temas: operaciones básicas, productos notables, división y aplicaciones geométricas/económicas. ¡La revancha te espera! 📖';medallero='⭐';}
+
+  document.getElementById('res-mascota-copa').textContent=mascota;
+  document.getElementById('res-titulo-copa').innerHTML=titulo;
+  document.getElementById('res-msg-copa').textContent=msg;
+  document.getElementById('res-medallero').textContent=medallero;
+
+  let p2=0;const target=puntos;const step=Math.max(1,Math.ceil(target/60));
+  const el=document.getElementById('res-puntos-copa');
+  const iv=setInterval(()=>{p2=Math.min(p2+step,target);el.textContent=p2;if(p2>=target)clearInterval(iv);},20);
+}
+
+function confetti(n=70){
+  const cols=['#ffd23f','#3a86ff','#e63946','#cd8b46','#fff8e7','#2d6a4f'];
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-copa';
+      el.style.left=Math.random()*100+'vw';
+      el.style.top='-20px';
+      el.style.background=cols[Math.floor(Math.random()*cols.length)];
+      el.style.animationDuration=(Math.random()*2+2.5)+'s';
+      el.style.animationDelay=(Math.random()*1.5)+'s';
+      el.style.transform=`rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),5500);
+    },i*22);
+  }
+}
+
+function reiniciar(){
+  document.getElementById('pantalla-resultado').style.display='none';
+  document.getElementById('pantalla-inicio').style.display='block';
+}
+</script>
+</body>
+</html>
